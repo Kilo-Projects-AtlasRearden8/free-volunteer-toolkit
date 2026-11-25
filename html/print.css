@@ -147,6 +147,11 @@ table.form-table tr.write-row td.empty-cell {
 /* ---------- Print mode ---------- */
 
 @media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
   html, body {
     background: #fff;
     color: #000;

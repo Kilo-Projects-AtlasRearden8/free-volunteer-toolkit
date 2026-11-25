@@ -1,0 +1,246 @@
+/* Print-ready styles for the Free Volunteer Toolkit (Asdale Dynamics, LLC) */
+/* Designed for US Letter (8.5in x 11in). Print from any browser — no account needed. */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+  font-size: 12px;
+}
+
+.print-sheet {
+  max-width: 100%;
+}
+
+header.sheet-header {
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+header.sheet-header h1 {
+  margin: 0 0 4px 0;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+
+header.sheet-header .subtitle {
+  margin: 0;
+  font-size: 10.5px;
+  color: #444;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 10.5px;
+}
+
+.meta-field {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.meta-field label {
+  font-weight: 600;
+  color: #222;
+}
+
+.meta-field input[type="text"] {
+  border: none;
+  border-bottom: 1px solid #1a1a1a;
+  background: transparent;
+  font: inherit;
+  min-width: 150px;
+}
+
+.meta-field input[type="text"]:focus {
+  outline: 2px solid #2563eb;
+}
+
+table.form-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 10.5px;
+}
+
+table.form-table th {
+  background: #eef0f2;
+  border: 1px solid #9aa0a6;
+  text-align: left;
+  padding: 5px 6px;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+table.form-table td {
+  border: 1px solid #9aa0a6;
+  padding: 7px 6px;
+  height: 30px;
+  vertical-align: top;
+}
+
+table.form-table td.empty-cell {
+  height: 42px;
+}
+
+table.form-table tr.write-row td.empty-cell {
+  height: 46px;
+}
+
+.sig-line {
+  border-bottom: 1px solid #1a1a1a;
+  height: 1px;
+  width: 220px;
+  margin-top: 4px;
+}
+
+.notes-box {
+  border: 1px solid #9aa0a6;
+  min-height: 64px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  width: 100%;
+  resize: vertical;
+}
+
+.footer-note {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #bbb;
+  font-size: 8.5px;
+  color: #555;
+}
+
+.btn-print {
+  margin: 12px 0;
+  padding: 8px 16px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-print:hover {
+  background: #333;
+}
+
+/* ---------- Print mode ---------- */
+
+@media print {
+  html, body {
+    background: #fff;
+    color: #000;
+    font-size: 11px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .btn-print,
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-sheet {
+    width: 100%;
+    max-width: none;
+  }
+
+  header.sheet-header {
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+
+  header.sheet-header h1 {
+    font-size: 16px;
+  }
+
+  .meta-field input[type="text"] {
+    border-bottom: 1px solid #000;
+  }
+
+  table.form-table {
+    font-size: 10px;
+  }
+
+  table.form-table th {
+    background: #e7e8ea !important;
+    border: 1px solid #000;
+    font-size: 9.5px;
+  }
+
+  table.form-table td {
+    border: 1px solid #000;
+    height: 28px;
+  }
+
+  table.form-table tr.write-row td.empty-cell {
+    height: 42px;
+  }
+
+  .notes-box {
+    border: 1px solid #000;
+    min-height: 60px;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .sig-line {
+    border-bottom: 1px solid #000;
+  }
+
+  .footer-note {
+    font-size: 8px;
+    color: #333;
+  }
+
+  /* Ensure each sheet starts on a fresh page when printed individually */
+  .sheet {
+    page-break-after: always;
+  }
+
+  .sheet:last-child {
+    page-break-after: auto;
+  }
+
+  /* Thank-you notes: one note per printed page */
+  .note {
+    page-break-after: always;
+  }
+  .note:last-child {
+    page-break-after: auto;
+  }
+
+  /* Avoid breaking rows and header blocks across pages */
+  table.form-table tr,
+  header.sheet-header,
+  .meta-row {
+    page-break-inside: avoid;
+  }
+}
